@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RyuOS DEVELOVE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+.about {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(15px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.about-box {
+    width: 500px;
+    max-width: 95vw;
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background: rgba(25,25,25,.92);
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.6);
+
+    text-align: center;
+}
+
+.penguin {
+    font-size: 70px;
+}
+
+.about-box h1 {
+    margin: 5px 0;
+    font-size: 42px;
+}
+
+.version {
+    opacity: .6;
+}
+
+.about-box hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin: 25px 0;
+}
+
+.about-box h2 {
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+.about-box p {
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.about-box button {
+    margin-top: 20px;
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background: #111;
+    background-size: cover;
+    background-position: center;
+
+    user-select: none;
+}
+
+/* Desktop */
+
+.desktop {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: 70px;
+    font-weight: bold;
+    text-shadow: 0 5px 30px black;
+}
+
+/* Taskbar */
+
+.taskbar {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    height: 65px;
+    padding: 8px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: rgba(25,25,25,.75);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+/* App buttons */
+
+.app {
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: rgba(255,255,255,.1);
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.app:hover {
+    transform: translateY(-7px) scale(1.08);
+    background: rgba(255,255,255,.2);
+}
+
+/* Start */
+
+.start {
+    font-size: 25px;
+}
+
+/* Divider */
+
+.divider {
+    width: 1px;
+    height: 35px;
+    background: rgba(255,255,255,.2);
+    margin: 0 5px;
+}
+
+/* Status */
+
+.status {
+    min-width: 100px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.time {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.date {
+    font-size: 11px;
+    opacity: .7;
+}
+
+.battery {
+    margin-top: 2px;
+}
+
+/* Settings */
+
+.settings {
+    display: none;
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+
+    padding: 30px;
+
+    background: rgba(25,25,25,.9);
+    backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 25px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+
+    text-align: center;
+}
+
+.settings h2 {
+    margin-top: 0;
+}
+
+.settings button {
+    margin-top: 15px;
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+/* Terminal */
+
+.terminal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(15px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.terminal-box {
+    width: 700px;
+    max-width: 95vw;
+    max-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(15,15,15,.95);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.6);
+
+    overflow: hidden;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.terminal-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-tab {
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.08);
+    color: #ccc;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.terminal-tab.active {
+    background: rgba(255,255,255,.2);
+    color: white;
+}
+
+.terminal-close {
+    border: none;
+    border-radius: 10px;
+
+    padding: 8px 12px;
+
+    background: rgba(255,255,255,.08);
+    color: white;
+
+    cursor: pointer;
+}
+
+.terminal-body {
+    flex: 1;
+    overflow-y: auto;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    font-family: "Consolas", monospace;
+    text-align: left;
+}
+
+.terminal-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.terminal-panel.active {
+    display: flex;
+}
+
+.terminal-panel textarea {
+    width: 100%;
+    min-height: 120px;
+
+    background: #0d0d0d;
+    color: #0f0;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+
+    padding: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    resize: vertical;
+}
+
+.terminal-run-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.terminal-run-row button {
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2ecc71;
+    color: #111;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.terminal-run-row button.secondary {
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-weight: normal;
+}
+
+.terminal-output {
+    background: #000;
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+
+    padding: 12px;
+
+    min-height: 90px;
+    max-height: 200px;
+    overflow-y: auto;
+
+    white-space: pre-wrap;
+
+    font-size: 13px;
+    color: #0f0;
+}
+
+.terminal-status {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.html-preview {
+    width: 100%;
+    height: 260px;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+
+    background: white;
+}
+
+/* File Manager */
+
+.filemanager {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(15px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.filemanager-box {
+    width: 650px;
+    max-width: 95vw;
+    max-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(15,15,15,.95);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.6);
+
+    overflow: hidden;
+}
+
+.fm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,.1);
+
+    font-weight: bold;
+    text-align: left;
+}
+
+.fm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.fm-toolbar button {
+    padding: 8px 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.1);
+    color: white;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.fm-path {
+    font-size: 13px;
+    opacity: .75;
+    word-break: break-all;
+    text-align: left;
+}
+
+.fm-browser {
+    flex: 1;
+    overflow-y: auto;
+
+    padding: 10px 20px 20px;
+}
+
+.fm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fm-row {
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    text-align: left;
+    font-size: 14px;
+}
+
+.fm-row:hover {
+    background: rgba(255,255,255,.08);
+}
+
+.fm-empty {
+    opacity: .6;
+    font-size: 13px;
+    padding: 20px;
+    text-align: center;
+}
+
+.fm-editor {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+}
+
+.fm-editor-title {
+    font-weight: bold;
+    text-align: left;
+}
+
+.fm-editor textarea {
+    flex: 1;
+    min-height: 280px;
+
+    background: #0d0d0d;
+    color: #eee;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+
+    padding: 14px;
+
+    font-family: "Consolas", monospace;
+    font-size: 14px;
+
+    resize: vertical;
+}
+
+/* Chess */
+
+.chess-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(15px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.chess-modal-box {
+    background: rgba(15,15,15,.95);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.6);
+
+    max-width: 95vw;
+    max-height: 95vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.chess-status {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 44px);
+    grid-template-rows: repeat(8, 44px);
+
+    border: 2px solid rgba(255,255,255,.2);
+}
+
+.chess-square {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+.chess-square.light {
+    background: #eeeed2;
+}
+
+.chess-square.dark {
+    background: #769656;
+}
+
+.chess-square.selected {
+    outline: 3px solid #ffd700;
+    outline-offset: -3px;
+}
+
+.chess-square.legal-move {
+    box-shadow: inset 0 0 0 4px rgba(255,215,0,.65);
+}
+
+/* Calculator */
+
+.calculator {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(15px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.calculator-box {
+    width: 300px;
+    max-width: 95vw;
+
+    background: rgba(15,15,15,.95);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.6);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.calc-display {
+    padding: 25px 20px;
+
+    text-align: right;
+
+    font-size: 36px;
+    font-weight: bold;
+
+    word-break: break-all;
+    min-height: 50px;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+
+    background: rgba(255,255,255,.08);
+}
+
+.calc-buttons button {
+    padding: 20px 0;
+
+    border: none;
+
+    background: rgba(255,255,255,.05);
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.calc-buttons button:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.calc-buttons button.calc-op {
+    background: rgba(255,165,0,.15);
+    color: #ffb454;
+}
+
+.calc-buttons button.calc-equals {
+    background: #2ecc71;
+    color: #111;
+    font-weight: bold;
+}
+
+.calc-buttons button.calc-zero {
+    grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="desktop">
+    <div class="logo">RyuOS</div>
+</div>
+
+
+<!-- TASKBAR -->
+
+<div class="taskbar">
+
+    <!-- Start -->
+
+    <button class="app start" onclick="openAbout()" title="RyuOS">
+        🐧
+    </button>
+
+    <div class="divider"></div>
+
+    <!-- Applications -->
+
+    <button class="app" onclick="openBrowser()" title="Browser">
+        🌐
+    </button>
+
+    <button class="app" onclick="openTerminal()" title="Terminal">
+        💻
+    </button>
+
+    <button class="app" onclick="openFiles()" title="Files">
+        📁
+    </button>
+
+    <button class="app" onclick="openSettings()" title="Settings">
+        ⚙️
+    </button>
+
+    <button class="app" onclick="openChess()" title="Chess">
+        ♟️
+    </button>
+
+    <button class="app" onclick="openCalculator()" title="Kalkulator">
+        🧮
+    </button>
+
+    <div class="divider"></div>
+
+    <!-- Status -->
+
+    <div class="status">
+        <div class="time" id="time">00:00</div>
+        <div class="date" id="date">--</div>
+        <div class="battery" id="battery">🔋 --%</div>
+    </div>
+
+</div>
+
+
+<!-- ABOUT RYUOS -->
+
+<div class="about" id="about">
+    <div class="about-box">
+
+        <div class="penguin">🐧</div>
+
+        <h1>RyuOS</h1>
+
+        <p class="version">Custom Linux Desktop Project</p>
+
+        <hr>
+
+        <h2>📜 Tentang RyuOS</h2>
+        <p>
+            RyuOS adalah project sistem operasi Linux custom
+            yang dikembangkan sebagai project pembelajaran
+            dan eksperimen teknologi.
+        </p>
+
+        <h2>👨‍💻 Kreator</h2>
+        <p>
+            <b>RYUDIZ / Hamdi</b><br>
+            Creator &amp; Developer
+        </p>
+
+        <h2>📅 Informasi Project</h2>
+        <p>
+            Tanggal dibuat: <b>9 Agustus 2026</b><br>
+            Status: <b>Development</b>
+        </p>
+
+        <h2>🐧 Berbasis</h2>
+        <p>
+            Linux<br>
+            Ubuntu<br>
+            WSL2 (Windows Subsystem for Linux)
+        </p>
+
+        <h2>💻 Teknologi</h2>
+        <p>
+            HTML • CSS • JavaScript<br>
+            Python • Bash
+        </p>
+
+        <h2>🛠️ Software yang digunakan</h2>
+        <p>
+            Windows<br>
+            WSL2<br>
+            Ubuntu<br>
+            Visual Studio Code<br>
+            Python<br>
+            Git<br>
+            QEMU
+        </p>
+
+        <h2>⚙️ Cara Kerja</h2>
+        <p>
+            RyuOS dikembangkan di lingkungan Ubuntu melalui
+            WSL2 pada Windows. Interface desktop dibuat
+            menggunakan HTML, CSS dan JavaScript.
+            Sistem kemudian akan dikembangkan menuju
+            desktop Linux custom yang dapat menjalankan
+            aplikasi Linux.
+        </p>
+
+        <h2>✨ Fitur</h2>
+        <p>
+            🖥️ Desktop Interface<br>
+            📱 Taskbar<br>
+            🌐 Browser<br>
+            💻 Terminal<br>
+            📁 File Manager<br>
+            ⚙️ Settings<br>
+            🖼️ Custom Wallpaper<br>
+            🕐 Jam Real-Time<br>
+            🔋 Battery Indicator<br>
+            🎨 Custom UI
+        </p>
+
+        <h2>📚 Sumber Coding</h2>
+        <p>
+            Source code dikembangkan secara mandiri
+            menggunakan HTML, CSS, JavaScript, Python
+            dan Bash dengan bantuan dokumentasi teknologi
+            serta AI sebagai asisten pengembangan.
+        </p>
+
+        <h2>🌐 Social Media</h2>
+        <p>
+            TikTok: <b>@hamdiz_soft</b><br>
+            Creator / Brand: <b>RYUDIZ</b>
+        </p>
+
+        <button onclick="closeAbout()">❌ Tutup</button>
+
+    </div>
+</div>
+
+
+<!-- SETTINGS -->
+
+<div class="settings" id="settings">
+
+    <h2>⚙️ RyuOS Settings</h2>
+
+    <p>🖼️ Ganti Wallpaper</p>
+
+    <input type="file" id="wallpaperInput" accept="image/*">
+
+    <br>
+
+    <button onclick="closeSettings()">❌ Tutup</button>
+
+</div>
+
+
+<!-- TERMINAL -->
+
+<div class="terminal" id="terminal">
+    <div class="terminal-box">
+
+        <div class="terminal-header">
+
+            <div class="terminal-tabs">
+                <button class="terminal-tab active" id="tabPython" onclick="switchTerminalTab('python')">
+                    🐍 Python
+                </button>
+                <button class="terminal-tab" id="tabHtml" onclick="switchTerminalTab('html')">
+                    🌐 HTML
+                </button>
+            </div>
+
+            <button class="terminal-close" onclick="closeTerminal()">❌</button>
+
+        </div>
+
+        <div class="terminal-body">
+
+            <!-- PYTHON PANEL -->
+            <div class="terminal-panel active" id="panelPython">
+
+                <div class="terminal-status" id="pyStatus">
+                    ⏳ Menyiapkan Python engine (Pyodide)...
+                </div>
+
+                <textarea id="pyCode" spellcheck="false">print("Halo dari RyuOS Terminal!")</textarea>
+
+                <div class="terminal-run-row">
+                    <button onclick="runPython()">▶️ Run</button>
+                    <button class="secondary" onclick="clearPyOutput()">🧹 Clear</button>
+                </div>
+
+                <div class="terminal-output" id="pyOutput">Output akan muncul di sini...</div>
+
+            </div>
+
+            <!-- HTML PANEL -->
+            <div class="terminal-panel" id="panelHtml">
+
+                <textarea id="htmlCode" spellcheck="false"><h1 style="font-family:sans-serif">Halo dari RyuOS!</h1>
+<p>Ini live preview HTML kamu.</p></textarea>
+
+                <div class="terminal-run-row">
+                    <button onclick="runHtml()">▶️ Run</button>
+                    <button class="secondary" onclick="clearHtmlOutput()">🧹 Clear</button>
+                </div>
+
+                <iframe class="html-preview" id="htmlPreview" sandbox="allow-scripts"></iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FILE MANAGER -->
+
+<div class="filemanager" id="filemanager">
+    <div class="filemanager-box">
+
+        <div class="fm-header">
+            <div>📁 File Manager</div>
+            <button class="terminal-close" onclick="closeFiles()">❌</button>
+        </div>
+
+        <div class="fm-toolbar">
+            <button onclick="pickFolder()">📂 Buka Folder... (mis. C:\)</button>
+            <span class="fm-path" id="fmPath">Belum ada folder dibuka</span>
+        </div>
+
+        <!-- Browser view -->
+        <div id="fmBrowserView" class="fm-browser">
+            <div class="fm-list" id="fmList">
+                <div class="fm-empty">
+                    Klik "Buka Folder..." lalu pilih drive/folder
+                    (misal <b>C:\</b>) di dialog yang muncul untuk
+                    mulai menjelajah. Browser akan minta izin
+                    akses ke folder itu terlebih dulu.
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor view -->
+        <div id="fmEditorView" class="fm-editor" style="display:none;">
+            <div class="fm-editor-title" id="fmEditorTitle">✏️ nama file</div>
+            <textarea id="fmEditorArea" spellcheck="false"></textarea>
+            <div class="terminal-run-row">
+                <button onclick="saveCurrentFile()">💾 Save</button>
+                <button class="secondary" onclick="closeEditor()">⬅️ Kembali</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- CHESS -->
+
+<div class="chess-modal" id="chessModal">
+    <div class="chess-modal-box">
+
+        <div class="fm-header">
+            <div>♟️ Chess</div>
+            <button class="terminal-close" onclick="closeChess()">❌</button>
+        </div>
+
+        <div class="chess-status" id="chessStatus">Giliran: Putih</div>
+
+        <div class="chess-board" id="chessBoard"></div>
+
+        <div class="terminal-run-row" style="justify-content:center; padding:15px;">
+            <button onclick="newChessGame()">🔄 Game Baru</button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- CALCULATOR -->
+
+<div class="calculator" id="calculator">
+    <div class="calculator-box">
+
+        <div class="fm-header">
+            <div>🧮 Kalkulator</div>
+            <button class="terminal-close" onclick="closeCalculator()">❌</button>
+        </div>
+
+        <div class="calc-display" id="calcDisplay">0</div>
+
+        <div class="calc-buttons">
+            <button onclick="calcClear()">AC</button>
+            <button onclick="calcBackspace()">⌫</button>
+            <button class="calc-op" onclick="calcInput('%')">%</button>
+            <button class="calc-op" onclick="calcInput('/')">÷</button>
+
+            <button onclick="calcInput('7')">7</button>
+            <button onclick="calcInput('8')">8</button>
+            <button onclick="calcInput('9')">9</button>
+            <button class="calc-op" onclick="calcInput('*')">×</button>
+
+            <button onclick="calcInput('4')">4</button>
+            <button onclick="calcInput('5')">5</button>
+            <button onclick="calcInput('6')">6</button>
+            <button class="calc-op" onclick="calcInput('-')">−</button>
+
+            <button onclick="calcInput('1')">1</button>
+            <button onclick="calcInput('2')">2</button>
+            <button onclick="calcInput('3')">3</button>
+            <button class="calc-op" onclick="calcInput('+')">+</button>
+
+            <button class="calc-zero" onclick="calcInput('0')">0</button>
+            <button onclick="calcInput('.')">.</button>
+            <button class="calc-equals" onclick="calcEquals()">=</button>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+/* =========================
+   ABOUT
+========================= */
+
+function openAbout() {
+    document.getElementById("about").style.display = "flex";
+}
+
+function closeAbout() {
+    document.getElementById("about").style.display = "none";
+}
+
+
+/* =========================
+   BROWSER
+========================= */
+
+function openBrowser() {
+    window.open("https://www.google.com", "_blank");
+}
+
+
+/* =========================
+   TERMINAL
+========================= */
+
+let pyodide = null;
+let pyodideLoading = false;
+let pyodideReady = false;
+
+function openTerminal() {
+    document.getElementById("terminal").style.display = "flex";
+
+    if (!pyodideReady && !pyodideLoading) {
+        loadPyodideEngine();
+    }
+}
+
+function closeTerminal() {
+    document.getElementById("terminal").style.display = "none";
+}
+
+function switchTerminalTab(tab) {
+
+    document.getElementById("tabPython")
+        .classList.toggle("active", tab === "python");
+    document.getElementById("tabHtml")
+        .classList.toggle("active", tab === "html");
+
+    document.getElementById("panelPython")
+        .classList.toggle("active", tab === "python");
+    document.getElementById("panelHtml")
+        .classList.toggle("active", tab === "html");
+}
+
+/* ---- Python engine (Pyodide) ---- */
+
+async function loadPyodideEngine() {
+
+    pyodideLoading = true;
+
+    const status = document.getElementById("pyStatus");
+    status.textContent =
+        "⏳ Menyiapkan Python engine (pertama kali agak lama, butuh internet)...";
+
+    try {
+
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js";
+        document.head.appendChild(script);
+
+        await new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = reject;
+        });
+
+        pyodide = await loadPyodide();
+
+        pyodideReady = true;
+        pyodideLoading = false;
+
+        status.textContent = "✅ Python engine siap. Tulis kode lalu klik Run.";
+
+    } catch (err) {
+
+        pyodideLoading = false;
+        status.textContent =
+            "❌ Gagal memuat Python engine. Cek koneksi internet lalu buka Terminal lagi.";
+
+    }
+
+}
+
+async function runPython() {
+
+    const output = document.getElementById("pyOutput");
+    const code = document.getElementById("pyCode").value;
+
+    if (!pyodideReady) {
+        output.textContent = "⏳ Python engine belum siap, tunggu sebentar lalu coba lagi...";
+        if (!pyodideLoading) loadPyodideEngine();
+        return;
+    }
+
+    output.textContent = "⏳ Menjalankan...";
+
+    try {
+
+        pyodide.runPython(
+            "import sys, io\n" +
+            "sys.stdout = io.StringIO()\n" +
+            "sys.stderr = sys.stdout\n"
+        );
+
+        pyodide.runPython(code);
+
+        const captured = pyodide.runPython("sys.stdout.getvalue()");
+
+        output.textContent = captured || "(tidak ada output)";
+
+    } catch (err) {
+
+        output.textContent = "❌ Error:\n" + err.message;
+
+    }
+
+}
+
+function clearPyOutput() {
+    document.getElementById("pyOutput").textContent = "";
+}
+
+/* ---- HTML live preview ---- */
+
+function runHtml() {
+    const code = document.getElementById("htmlCode").value;
+    document.getElementById("htmlPreview").srcdoc = code;
+}
+
+function clearHtmlOutput() {
+    document.getElementById("htmlCode").value = "";
+    document.getElementById("htmlPreview").srcdoc = "";
+}
+
+
+/* =========================
+   FILE MANAGER
+========================= */
+
+let rootHandle = null;
+let currentDirHandle = null;
+let pathStack = [];
+
+let currentFileHandle = null;
+let currentFileName = "";
+
+const FM_TEXT_EXTENSIONS = [
+    ".txt", ".md", ".html", ".htm", ".css", ".js",
+    ".json", ".py", ".xml", ".csv", ".log", ".yml",
+    ".yaml", ".ini", ".sh", ".c", ".cpp", ".h",
+    ".java", ".ts", ".bat", ".conf"
+];
+
+function openFiles() {
+    document.getElementById("filemanager").style.display = "flex";
+}
+
+function closeFiles() {
+    document.getElementById("filemanager").style.display = "none";
+}
+
+async function pickFolder() {
+
+    if (!window.showDirectoryPicker) {
+        alert(
+            "❌ Browser ini tidak mendukung akses folder.\n\n" +
+            "Fitur ini butuh Chrome, Edge, atau Opera versi terbaru " +
+            "(File System Access API). Firefox & Safari belum mendukung."
+        );
+        return;
+    }
+
+    try {
+
+        const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+
+        rootHandle = handle;
+        pathStack = [{ name: handle.name, handle }];
+        currentDirHandle = handle;
+
+        await renderFileList();
+
+    } catch (err) {
+
+        if (err.name !== "AbortError") {
+            alert("Gagal membuka folder: " + err.message);
+        }
+
+    }
+
+}
+
+async function renderFileList() {
+
+    const listEl = document.getElementById("fmList");
+    listEl.innerHTML = "";
+
+    document.getElementById("fmPath").textContent =
+        pathStack.map(p => p.name).join(" / ");
+
+    const entries = [];
+
+    for await (const [name, handle] of currentDirHandle.entries()) {
+        entries.push({ name, handle });
+    }
+
+    entries.sort((a, b) => {
+        if (a.handle.kind !== b.handle.kind) {
+            return a.handle.kind === "directory" ? -1 : 1;
+        }
+        return a.name.localeCompare(b.name);
+    });
+
+    if (pathStack.length > 1) {
+        const backRow = document.createElement("div");
+        backRow.className = "fm-row";
+        backRow.innerHTML = "⬅️ <b>.. (kembali)</b>";
+        backRow.onclick = goBack;
+        listEl.appendChild(backRow);
+    }
+
+    if (entries.length === 0 && pathStack.length <= 1) {
+        const empty = document.createElement("div");
+        empty.className = "fm-empty";
+        empty.textContent = "Folder ini kosong.";
+        listEl.appendChild(empty);
+    }
+
+    for (const entry of entries) {
+
+        const row = document.createElement("div");
+        row.className = "fm-row";
+
+        const icon = entry.handle.kind === "directory" ? "📁" : "📄";
+        row.textContent = icon + " " + entry.name;
+
+        row.onclick = () => {
+            if (entry.handle.kind === "directory") {
+                openFolder(entry.name, entry.handle);
+            } else {
+                openFileForEdit(entry.name, entry.handle);
+            }
+        };
+
+        listEl.appendChild(row);
+
+    }
+
+}
+
+async function openFolder(name, handle) {
+    pathStack.push({ name, handle });
+    currentDirHandle = handle;
+    await renderFileList();
+}
+
+function goBack() {
+    pathStack.pop();
+    currentDirHandle = pathStack[pathStack.length - 1].handle;
+    renderFileList();
+}
+
+async function openFileForEdit(name, handle) {
+
+    const dotIndex = name.lastIndexOf(".");
+    const ext = dotIndex >= 0 ? name.slice(dotIndex).toLowerCase() : "";
+
+    if (!FM_TEXT_EXTENSIONS.includes(ext)) {
+        const proceed = confirm(
+            name + " bukan file teks yang dikenali.\n" +
+            "File biner (gambar, exe, dll) bisa rusak kalau dibuka sebagai teks.\n\n" +
+            "Tetap coba buka sebagai teks?"
+        );
+        if (!proceed) return;
+    }
+
+    try {
+
+        const file = await handle.getFile();
+        const text = await file.text();
+
+        currentFileHandle = handle;
+        currentFileName = name;
+
+        document.getElementById("fmEditorTitle").textContent = "✏️ " + name;
+        document.getElementById("fmEditorArea").value = text;
+
+        document.getElementById("fmBrowserView").style.display = "none";
+        document.getElementById("fmEditorView").style.display = "flex";
+
+    } catch (err) {
+
+        alert("Gagal membuka file: " + err.message);
+
+    }
+
+}
+
+async function saveCurrentFile() {
+
+    if (!currentFileHandle) return;
+
+    try {
+
+        const writable = await currentFileHandle.createWritable();
+        await writable.write(document.getElementById("fmEditorArea").value);
+        await writable.close();
+
+        alert("✅ Tersimpan: " + currentFileName);
+
+    } catch (err) {
+
+        alert("Gagal menyimpan: " + err.message);
+
+    }
+
+}
+
+function closeEditor() {
+    document.getElementById("fmEditorView").style.display = "none";
+    document.getElementById("fmBrowserView").style.display = "flex";
+    currentFileHandle = null;
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+function openSettings() {
+    document.getElementById("settings").style.display = "block";
+}
+
+function closeSettings() {
+    document.getElementById("settings").style.display = "none";
+}
+
+
+/* =========================
+   WALLPAPER
+========================= */
+
+document.getElementById("wallpaperInput")
+.addEventListener("change", function (event) {
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        const image = e.target.result;
+
+        document.body.style.backgroundImage = "url('" + image + "')";
+
+        localStorage.setItem("ryuosWallpaper", image);
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+/* Load saved wallpaper */
+
+const savedWallpaper = localStorage.getItem("ryuosWallpaper");
+
+if (savedWallpaper) {
+    document.body.style.backgroundImage = "url('" + savedWallpaper + "')";
+}
+
+
+/* =========================
+   REAL-TIME CLOCK
+========================= */
+
+function updateClock() {
+
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("time").textContent =
+        hours + ":" + minutes + ":" + seconds;
+
+    const days = [
+        "Minggu", "Senin", "Selasa", "Rabu",
+        "Kamis", "Jumat", "Sabtu"
+    ];
+
+    const months = [
+        "Januari", "Februari", "Maret", "April",
+        "Mei", "Juni", "Juli", "Agustus",
+        "September", "Oktober", "November", "Desember"
+    ];
+
+    const date =
+        days[now.getDay()] + ", " +
+        now.getDate() + " " +
+        months[now.getMonth()] + " " +
+        now.getFullYear();
+
+    document.getElementById("date").textContent = date;
+
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =========================
+   BATTERY
+========================= */
+
+async function updateBattery() {
+
+    if (!navigator.getBattery) {
+        document.getElementById("battery").textContent = "🔋 N/A";
+        return;
+    }
+
+    const battery = await navigator.getBattery();
+
+    function refreshBattery() {
+
+        const level = Math.round(battery.level * 100);
+
+        let icon = "🔋";
+        if (battery.charging) {
+            icon = "⚡";
+        }
+
+        document.getElementById("battery").textContent =
+            icon + " " + level + "%";
+    }
+
+    refreshBattery();
+
+    battery.addEventListener("levelchange", refreshBattery);
+    battery.addEventListener("chargingchange", refreshBattery);
+
+}
+
+updateBattery();
+
+
+/* =========================
+   CHESS
+========================= */
+
+const PIECE_UNICODE = {
+    w: { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" },
+    b: { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" }
+};
+
+let chessBoard = null;
+let chessTurn = "w";
+let chessSelected = null;
+let chessLegalMovesForSelected = [];
+let chessGameOver = false;
+let chessGameOverMessage = "";
+
+function createInitialChessBoard() {
+
+    const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+    const board = Array.from({ length: 8 }, () => Array(8).fill(null));
+
+    for (let c = 0; c < 8; c++) {
+        board[0][c] = { type: backRank[c], color: "b" };
+        board[1][c] = { type: "P", color: "b" };
+        board[6][c] = { type: "P", color: "w" };
+        board[7][c] = { type: backRank[c], color: "w" };
+    }
+
+    return board;
+
+}
+
+function cloneChessBoard(board) {
+    return board.map(row => row.map(cell => cell ? { ...cell } : null));
+}
+
+function findChessKing(board, color) {
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+            const p = board[r][c];
+            if (p && p.color === color && p.type === "K") return { r, c };
+        }
+    }
+    return null;
+}
+
+function isSquareAttacked(board, r, c, attackerColor) {
+
+    const pawnDir = attackerColor === "w" ? 1 : -1;
+    for (const dc of [-1, 1]) {
+        const pr = r + pawnDir, pc = c + dc;
+        if (pr >= 0 && pr <= 7 && pc >= 0 && pc <= 7) {
+            const p = board[pr][pc];
+            if (p && p.color === attackerColor && p.type === "P") return true;
+        }
+    }
+
+    const knightOffsets = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for (const [dr, dc] of knightOffsets) {
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+        const p = board[nr][nc];
+        if (p && p.color === attackerColor && p.type === "N") return true;
+    }
+
+    const rookDirs = [[-1,0],[1,0],[0,-1],[0,1]];
+    for (const [dr, dc] of rookDirs) {
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+            const p = board[nr][nc];
+            if (p) {
+                if (p.color === attackerColor && (p.type === "R" || p.type === "Q")) return true;
+                break;
+            }
+            nr += dr; nc += dc;
+        }
+    }
+
+    const bishopDirs = [[-1,-1],[-1,1],[1,-1],[1,1]];
+    for (const [dr, dc] of bishopDirs) {
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+            const p = board[nr][nc];
+            if (p) {
+                if (p.color === attackerColor && (p.type === "B" || p.type === "Q")) return true;
+                break;
+            }
+            nr += dr; nc += dc;
+        }
+    }
+
+    for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+            if (dr === 0 && dc === 0) continue;
+            const nr = r + dr, nc = c + dc;
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+            const p = board[nr][nc];
+            if (p && p.color === attackerColor && p.type === "K") return true;
+        }
+    }
+
+    return false;
+
+}
+
+function isKingInCheck(board, color) {
+    const kingPos = findChessKing(board, color);
+    if (!kingPos) return false;
+    const enemyColor = color === "w" ? "b" : "w";
+    return isSquareAttacked(board, kingPos.r, kingPos.c, enemyColor);
+}
+
+function chessPseudoMoves(board, r, c) {
+
+    const piece = board[r][c];
+    if (!piece) return [];
+
+    const moves = [];
+    const color = piece.color;
+    const enemyColor = color === "w" ? "b" : "w";
+
+    if (piece.type === "P") {
+
+        const dir = color === "w" ? -1 : 1;
+        const startRow = color === "w" ? 6 : 1;
+
+        if (r + dir >= 0 && r + dir <= 7 && !board[r + dir][c]) {
+            moves.push({ r: r + dir, c });
+            if (r === startRow && !board[r + 2 * dir][c]) {
+                moves.push({ r: r + 2 * dir, c });
+            }
+        }
+
+        for (const dc of [-1, 1]) {
+            const nr = r + dir, nc = c + dc;
+            if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+                const target = board[nr][nc];
+                if (target && target.color === enemyColor) moves.push({ r: nr, c: nc });
+            }
+        }
+
+    } else if (piece.type === "N") {
+
+        const offsets = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+        for (const [dr, dc] of offsets) {
+            const nr = r + dr, nc = c + dc;
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+            const target = board[nr][nc];
+            if (!target || target.color === enemyColor) moves.push({ r: nr, c: nc });
+        }
+
+    } else if (piece.type === "B" || piece.type === "R" || piece.type === "Q") {
+
+        const dirs = [];
+        if (piece.type !== "R") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        if (piece.type !== "B") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+
+        for (const [dr, dc] of dirs) {
+            let nr = r + dr, nc = c + dc;
+            while (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+                const target = board[nr][nc];
+                if (!target) {
+                    moves.push({ r: nr, c: nc });
+                } else {
+                    if (target.color === enemyColor) moves.push({ r: nr, c: nc });
+                    break;
+                }
+                nr += dr; nc += dc;
+            }
+        }
+
+    } else if (piece.type === "K") {
+
+        for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+                if (dr === 0 && dc === 0) continue;
+                const nr = r + dr, nc = c + dc;
+                if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+                const target = board[nr][nc];
+                if (!target || target.color === enemyColor) moves.push({ r: nr, c: nc });
+            }
+        }
+
+    }
+
+    return moves;
+
+}
+
+function getLegalMovesForSquare(board, r, c) {
+
+    const piece = board[r][c];
+    if (!piece) return [];
+
+    const candidates = chessPseudoMoves(board, r, c);
+    const legal = [];
+
+    for (const m of candidates) {
+        const copy = cloneChessBoard(board);
+        copy[m.r][m.c] = copy[r][c];
+        copy[r][c] = null;
+        if (!isKingInCheck(copy, piece.color)) legal.push(m);
+    }
+
+    return legal;
+
+}
+
+function hasAnyLegalMove(board, color) {
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+            const p = board[r][c];
+            if (p && p.color === color && getLegalMovesForSquare(board, r, c).length > 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function checkChessGameEnd() {
+    if (!hasAnyLegalMove(chessBoard, chessTurn)) {
+        chessGameOver = true;
+        if (isKingInCheck(chessBoard, chessTurn)) {
+            chessGameOverMessage =
+                "🏆 Skak Mat! " + (chessTurn === "w" ? "Hitam" : "Putih") + " menang!";
+        } else {
+            chessGameOverMessage = "🤝 Seri (Stalemate)";
+        }
+    }
+}
+
+function makeChessMove(from, to) {
+
+    const piece = chessBoard[from.r][from.c];
+
+    chessBoard[to.r][to.c] = piece;
+    chessBoard[from.r][from.c] = null;
+
+    if (piece.type === "P") {
+        if ((piece.color === "w" && to.r === 0) || (piece.color === "b" && to.r === 7)) {
+            piece.type = "Q";
+        }
+    }
+
+    chessTurn = chessTurn === "w" ? "b" : "w";
+
+    checkChessGameEnd();
+
+}
+
+function chessStatusMessage() {
+
+    if (chessGameOver) return chessGameOverMessage;
+
+    const inCheck = isKingInCheck(chessBoard, chessTurn);
+    const turnName = chessTurn === "w" ? "Putih" : "Hitam";
+
+    return (inCheck ? "⚠️ Skak! " : "") + "Giliran: " + turnName;
+
+}
+
+function renderChessBoard() {
+
+    const boardEl = document.getElementById("chessBoard");
+    boardEl.innerHTML = "";
+
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+
+            const square = document.createElement("div");
+            square.className = "chess-square " + ((r + c) % 2 === 0 ? "light" : "dark");
+
+            const piece = chessBoard[r][c];
+            if (piece) square.textContent = PIECE_UNICODE[piece.color][piece.type];
+
+            if (chessSelected && chessSelected.r === r && chessSelected.c === c) {
+                square.classList.add("selected");
+            }
+
+            if (chessLegalMovesForSelected.some(m => m.r === r && m.c === c)) {
+                square.classList.add("legal-move");
+            }
+
+            square.onclick = () => onChessSquareClick(r, c);
+
+            boardEl.appendChild(square);
+
+        }
+    }
+
+    document.getElementById("chessStatus").textContent = chessStatusMessage();
+
+}
+
+function onChessSquareClick(r, c) {
+
+    if (chessGameOver) return;
+
+    const piece = chessBoard[r][c];
+
+    if (chessSelected) {
+
+        const move = chessLegalMovesForSelected.find(m => m.r === r && m.c === c);
+
+        if (move) {
+            makeChessMove(chessSelected, { r, c });
+            chessSelected = null;
+            chessLegalMovesForSelected = [];
+            renderChessBoard();
+            return;
+        }
+
+        if (piece && piece.color === chessTurn) {
+            chessSelected = { r, c };
+            chessLegalMovesForSelected = getLegalMovesForSquare(chessBoard, r, c);
+        } else {
+            chessSelected = null;
+            chessLegalMovesForSelected = [];
+        }
+
+    } else if (piece && piece.color === chessTurn) {
+        chessSelected = { r, c };
+        chessLegalMovesForSelected = getLegalMovesForSquare(chessBoard, r, c);
+    }
+
+    renderChessBoard();
+
+}
+
+function newChessGame() {
+    chessBoard = createInitialChessBoard();
+    chessTurn = "w";
+    chessSelected = null;
+    chessLegalMovesForSelected = [];
+    chessGameOver = false;
+    chessGameOverMessage = "";
+    renderChessBoard();
+}
+
+function openChess() {
+    document.getElementById("chessModal").style.display = "flex";
+    if (!chessBoard) newChessGame();
+    renderChessBoard();
+}
+
+function closeChess() {
+    document.getElementById("chessModal").style.display = "none";
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+let calcExpr = "";
+
+function openCalculator() {
+    document.getElementById("calculator").style.display = "flex";
+}
+
+function closeCalculator() {
+    document.getElementById("calculator").style.display = "none";
+}
+
+function calcInput(val) {
+    if (calcExpr === "Error") calcExpr = "";
+    calcExpr += val;
+    updateCalcDisplay();
+}
+
+function calcClear() {
+    calcExpr = "";
+    updateCalcDisplay();
+}
+
+function calcBackspace() {
+    calcExpr = calcExpr.slice(0, -1);
+    updateCalcDisplay();
+}
+
+function calcEquals() {
+
+    if (!calcExpr) return;
+
+    try {
+
+        if (!/^[0-9+\-*/.% ]+$/.test(calcExpr)) {
+            throw new Error("invalid characters");
+        }
+
+        const sanitized = calcExpr.replace(/%/g, "/100");
+        const result = Function('"use strict"; return (' + sanitized + ")")();
+
+        if (!isFinite(result)) throw new Error("not finite");
+
+        calcExpr = String(result);
+
+    } catch (err) {
+        calcExpr = "Error";
+    }
+
+    updateCalcDisplay();
+
+}
+
+function updateCalcDisplay() {
+
+    const displayText = calcExpr
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+        .replace(/-/g, "−");
+
+    document.getElementById("calcDisplay").textContent = displayText || "0";
+
+}
+
+</script>
+
+</body>
+</html>
